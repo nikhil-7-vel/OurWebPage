@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agoda — Mockup</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    html,body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #f3f3f4;
+      color: #222;
+      -webkit-font-smoothing:antialiased;
+      line-height: 1.4;
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      background: white;
+      border-bottom: 1px solid #e5e5e6;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 18px; }
+
+    .topbar {
+      display:flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo-mark {
+      width:44px; height:44px;
+      display:inline-block;
+      border-radius:8px;
+      background: linear-gradient(90deg,#ff3b30,#ff9500,#34c759,#5856d6,#0aa5ff);
+      box-shadow: 0 3px 10px rgba(0,0,0,.08);
+    }
+    .brand h1 {
+      margin:0; font-size:20px; letter-spacing:1px;
+      color:#222; font-weight:700;
+    }
+
+    nav ul { margin:0; padding:0; list-style:none; display:flex; gap:18px; align-items:center; }
+    nav a.button {
+      background:#0ea5ff;
+      color:white;
+      padding:8px 14px;
+      border-radius:8px;
+      font-weight:600;
+      box-shadow: 0 6px 16px rgba(14,165,255,.18);
+    }
+    .hero {
+      background: #e9e9ea;
+      padding: 36px 0 18px;
+      text-align:center;
+    }
+    .hero-title {
+      margin: 10px 0;
+      font-size: clamp(28px, 4.4vw, 56px);
+      font-weight: 800;
+      color: #b22222; /* dark red */
+      letter-spacing: 1px;
+    }
+    .hero-sub {
+      margin: 6px 0 18px;
+      color:#444;
+    }
+    .hero-figure {
+      display:block;
+      width: 100%;
+      max-width: 1100px;
+      margin: 18px auto 36px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,.12);
+    }
+    .hero-figure img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display:block;
+    }
+
+    section { padding: 28px 0 42px; }
+    h2.section-title {
+      margin: 0 0 18px;
+      text-align:center;
+      font-size: clamp(20px, 3.2vw, 34px);
+      color:#8b1c1c;
+      font-weight:700;
+    }
+    .grid {
+      display:grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      align-items:start;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8px;
+    }
+    .card {
+      background: linear-gradient(180deg,#363636 0%, #2f2f2f 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      overflow: hidden;
+      transition: transform .28s ease, box-shadow .28s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,.18);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      min-height: 330px;
+    }
+    .card:focus-within, .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0,0,0,.22);
+    }
+
+    .card h3 {
+      margin: 6px 0 14px;
+      font-size: clamp(18px, 2.6vw, 28px);
+      font-weight:800;
+    }
+
+    .card .thumb {
+      width: 100%;
+      max-width: 320px;
+      height: 180px;
+      border-radius: 12px;
+      overflow:hidden;
+      background: #ddd;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+    .card .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    .card .cta {
+      margin-top:auto;
+      display:flex;
+      width:100%;
+      justify-content:center;
+    }
+
+    .btn {
+      appearance:none;
+      border:0;
+      padding: 12px 20px;
+      font-weight:700;
+      border-radius: 12px;
+      cursor:pointer;
+      background: linear-gradient(180deg,#1e90ff,#0b74d1);
+      color:white;
+      box-shadow: 0 10px 22px rgba(11,116,209,.18);
+      transition: transform .18s ease, box-shadow .18s ease, background .2s ease;
+      width: min(320px, 90%);
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn:active { transform: translateY(0); }
+    .btn:focus { outline: 3px solid rgba(14,165,255,.18); }
+
+    footer {
+      background:#fff;
+      border-top: 1px solid #e5e5e6;
+      padding: 18px 0;
+      text-align:center;
+      color:#444;
+    }
+
+    @media (max-width:720px) {
+      .hero-figure img { height: 220px; }
+      .card { min-height: 300px; padding:14px; }
+      .card .thumb { height: 150px; }
+    }
+
+    @media (min-width:1100px) {
+      .grid { gap: 22px; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container topbar">
+      <div class="brand" aria-hidden="false">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <h1>agoda<span style="color:#0aa5ff;font-weight:700;margin-left:6px;font-size:.9em">mock</span></h1>
+      </div>
+
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#bookings">Bookings</a></li>
+          <li><a href="#indigenous">Indigenous</a></li>
+          <li><a class="button" href="mailto:book@agoda.in">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <h2 id="hero-title" class="hero-title">a g o d a</h2>
+        <p class="hero-sub">Explore great stays across India's top cities — mockup portfolio</p>
+
+        <figure class="hero-figure" role="img" aria-label="Hotels collage">
+          <img src="https://www.agoda.com/press/wp-content/uploads/2025/05/Agoda-Joins-Forces-with-Indian-Hotels-Company-Limited-IHCL-To-Expand-Access-to-Indias-Iconic-Hospitality-Portfolio.jpg"
+               alt="Banner showing hotels and collaboration" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- BOOKINGS -->
+    <section id="bookings" aria-labelledby="bookings-title">
+      <h2 id="bookings-title" class="section-title">Bookings</h2>
+
+      <div class="grid container" role="list">
+        <!-- Card: Delhi -->
+        <article class="card" role="listitem">
+          <h3>Delhi</h3>
+          <div class="thumb">
+            <img src="https://cdn10.agoda.net/images/mvc/default/background_image/geo/2203_deluxe_01.jpg"
+                 alt="Hotel interior in Delhi" />
+          </div>
+          <div class="cta">
+            <button class="btn" type="button" aria-label="Explore Delhi hotels">Explore</button>
+          </div>
+        </article>
+
+        <!-- Card: Chennai -->
+        <article class="card" role="listitem">
+          <h3>Chennai</h3>
+          <div class="thumb">
+            <img src="https://pix10.agoda.net/property/17538929/0/df4edf8ace912761a2de4c00eef72868.jpg?ca=29&ce=0&s=702x392"
+                 alt="Hotel interior in Chennai" />
+          </div>
+          <div class="cta">
+            <button class="btn" type="button" aria-label="Explore Chennai hotels">Explore</button>
+          </div>
+        </article>
+
+        <!-- Card: Kolkata -->
+        <article class="card" role="listitem">
+          <h3>Kolkata</h3>
+          <div class="thumb">
+            <img src="https://pix10.agoda.net/hotelImages/965/965470/965470_16060716370043239116.jpg?ca=13&ce=1&s=702x392"
+                 alt="Hotel interior in Kolkata" />
+          </div>
+          <div class="cta">
+            <button class="btn" type="button" aria-label="Explore Kolkata hotels">Explore</button>
+          </div>
+        </article>
+
+        <!-- Card: Bangalore -->
+        <article class="card" role="listitem">
+          <h3>Bangalore</h3>
+          <div class="thumb">
+            <img src="https://pix10.agoda.net/property/59611442/0/38a6ac26c08c5fc8a3126febd487324d.jpeg?ce=0&s=702x392"
+                 alt="Hotel interior in Bangalore" />
+          </div>
+          <div class="cta">
+            <button class="btn" type="button" aria-label="Explore Bangalore hotels">Explore</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- INDIGENOUS -->
+    <section id="indigenous" aria-labelledby="indigenous-title">
+      <h2 id="indigenous-title" class="section-title">Indigenous</h2>
+
+      <div class="grid container" role="list">
+        <!-- reused cards (you can customize) -->
+        <article class="card" role="listitem">
+          <h3>Delhi</h3>
+          <div class="thumb">
+            <img src="https://cdn10.agoda.net/images/mvc/default/background_image/geo/2203_deluxe_01.jpg"
+                 alt="Traditional hotel style in Delhi" />
+          </div>
+          <div class="cta"><button class="btn" type="button">Explore</button></div>
+        </article>
+
+        <article class="card" role="listitem">
+          <h3>Chennai</h3>
+          <div class="thumb">
+            <img src="https://pix10.agoda.net/property/17538929/0/df4edf8ace912761a2de4c00eef72868.jpg?ca=29&ce=0&s=702x392"
+                 alt="Traditional hotel style in Chennai" />
+          </div>
+          <div class="cta"><button class="btn" type="button">Explore</button></div>
+        </article>
+
+        <article class="card" role="listitem">
+          <h3>Kolkata</h3>
+          <div class="thumb">
+            <img src="https://pix10.agoda.net/hotelImages/965/965470/965470_16060716370043239116.jpg?ca=13&ce=1&s=702x392"
+                 alt="Traditional hotel style in Kolkata" />
+          </div>
+          <div class="cta"><button class="btn" type="button">Explore</button></div>
+        </article>
+
+        <article class="card" role="listitem">
+          <h3>Bangalore</h3>
+          <div class="thumb">
+            <img src="https://pix10.agoda.net/property/59611442/0/38a6ac26c08c5fc8a3126febd487324d.jpeg?ce=0&s=702x392"
+                 alt="Traditional hotel style in Bangalore" />
+          </div>
+          <div class="cta"><button class="btn" type="button">Explore</button></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p style="margin:.2rem 0 .6rem">Questions? Email <a href="mailto:book@agoda.in">book@agoda.in</a></p>
+      <small style="color:#666">© Mockup — Not affiliated with Agoda. For learning & portfolio only.</small>
+    </div>
+  </footer>
+</body>
+</html>
